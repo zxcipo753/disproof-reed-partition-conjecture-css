@@ -1,0 +1,774 @@
+{
+  "certificates": {
+    "counterexamples": {
+      "24": {
+        "arcs": 195,
+        "attainments": 8,
+        "bipartitions": 8388607,
+        "class_minima": [
+          4,
+          4,
+          1,
+          1,
+          4,
+          4
+        ],
+        "coarse_profiles": 5290,
+        "feedback": 30,
+        "minimum": 1,
+        "missing": 81,
+        "profiles": 27646,
+        "ratio": "36/71"
+      },
+      "28": {
+        "arcs": 285,
+        "attainments": 4,
+        "bipartitions": 134217727,
+        "class_minima": [
+          6,
+          1,
+          3,
+          3,
+          1,
+          6
+        ],
+        "feedback": 38,
+        "locked_assignments": 3456,
+        "locked_ratio": "42/83",
+        "minimum": 1,
+        "missing": 93,
+        "pivot_classes": [
+          [
+            64,
+            "30/59",
+            1
+          ],
+          [
+            256,
+            "42/83",
+            1
+          ],
+          [
+            640,
+            "42/83",
+            1
+          ],
+          [
+            1536,
+            "16/31",
+            3
+          ],
+          [
+            640,
+            "42/83",
+            1
+          ],
+          [
+            256,
+            "42/83",
+            1
+          ],
+          [
+            64,
+            "30/59",
+            1
+          ]
+        ],
+        "profiles": 56698,
+        "ratio": "42/83"
+      },
+      "493": {
+        "ratio": "7595/14813"
+      },
+      "5160": {
+        "ratio": "1443432/2819747"
+      },
+      "algebraic_bound": {
+        "active_masks": [
+          4,
+          8
+        ],
+        "other_finite": 112,
+        "outward_bound": "769000/1434173",
+        "zero_holes": 2
+      },
+      "universal_upper_bound": "20000/23213"
+    },
+    "cyclic_exhaustion": {
+      "by_order": {
+        "2": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "3": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "4": [
+          3,
+          2,
+          1,
+          0
+        ],
+        "5": [
+          5,
+          0,
+          0,
+          0
+        ],
+        "6": [
+          3,
+          0,
+          0,
+          0
+        ],
+        "7": [
+          13,
+          6,
+          3,
+          0
+        ],
+        "8": [
+          15,
+          8,
+          3,
+          0
+        ],
+        "9": [
+          13,
+          0,
+          0,
+          0
+        ],
+        "10": [
+          29,
+          4,
+          2,
+          0
+        ],
+        "11": [
+          61,
+          20,
+          10,
+          0
+        ],
+        "12": [
+          43,
+          14,
+          4,
+          0
+        ],
+        "13": [
+          133,
+          12,
+          6,
+          0
+        ],
+        "14": [
+          147,
+          18,
+          9,
+          3
+        ],
+        "15": [
+          139,
+          18,
+          9,
+          0
+        ],
+        "16": [
+          359,
+          120,
+          36,
+          1
+        ],
+        "17": [
+          593,
+          32,
+          16,
+          0
+        ],
+        "18": [
+          387,
+          18,
+          9,
+          0
+        ],
+        "19": [
+          1261,
+          216,
+          99,
+          0
+        ],
+        "20": [
+          1555,
+          344,
+          91,
+          4
+        ],
+        "21": [
+          1387,
+          30,
+          15,
+          3
+        ],
+        "22": [
+          2893,
+          160,
+          75,
+          5
+        ],
+        "23": [
+          5259,
+          550,
+          253,
+          0
+        ],
+        "24": [
+          3971,
+          446,
+          129,
+          4
+        ],
+        "25": [
+          10145,
+          260,
+          120,
+          0
+        ],
+        "26": [
+          12093,
+          444,
+          198,
+          6
+        ],
+        "27": [
+          11797,
+          504,
+          234,
+          0
+        ],
+        "28": [
+          28281,
+          3002,
+          853,
+          57
+        ],
+        "29": [
+          42173,
+          728,
+          336,
+          0
+        ],
+        "30": [
+          30075,
+          414,
+          179,
+          11
+        ],
+        "31": [
+          83707,
+          3570,
+          1545,
+          0
+        ],
+        "32": [
+          107043,
+          6332,
+          1983,
+          40
+        ],
+        "33": [
+          92561,
+          590,
+          275,
+          10
+        ],
+        "34": [
+          188801,
+          2800,
+          1200,
+          32
+        ],
+        "35": [
+          307623,
+          7332,
+          2823,
+          69
+        ]
+      },
+      "dense_presentations": 27994,
+      "dense_supports": 10516,
+      "failures": 0,
+      "proper_quotients": 245,
+      "step_sets": 932570
+    },
+    "order_six": {
+      "eulerian_maximum_gap": 2,
+      "eulerian_types": 5,
+      "spectral_above_half": 82,
+      "statistics": {
+        "all cuts": {
+          "eligible": 6583,
+          "failures": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "max": "1/2"
+        },
+        "arc endpoints": {
+          "eligible": 6582,
+          "failures": [
+            4,
+            4,
+            4,
+            2,
+            2,
+            2
+          ],
+          "max": "1"
+        },
+        "arc mean": {
+          "eligible": 6527,
+          "failures": [
+            312,
+            135,
+            81,
+            61,
+            33,
+            7
+          ],
+          "max": "1"
+        },
+        "arc thresholds": {
+          "eligible": 6527,
+          "failures": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "max": "1"
+        },
+        "closed in": {
+          "eligible": 6583,
+          "failures": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "max": "1/2"
+        },
+        "closed out": {
+          "eligible": 6583,
+          "failures": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "max": "1/2"
+        },
+        "directed locked": {
+          "eligible": 6583,
+          "failures": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "max": "1/2"
+        },
+        "divergence mean": {
+          "eligible": 6578,
+          "failures": [
+            15,
+            15,
+            15,
+            11,
+            11,
+            11
+          ],
+          "max": "inf"
+        },
+        "divergence thresholds": {
+          "eligible": 6578,
+          "failures": [
+            7,
+            7,
+            7,
+            7,
+            7,
+            7
+          ],
+          "max": "inf"
+        },
+        "fair locked mean": {
+          "eligible": 6583,
+          "failures": [
+            166,
+            30,
+            19,
+            11,
+            0,
+            0
+          ],
+          "max": "14/19"
+        },
+        "locked": {
+          "eligible": 6583,
+          "failures": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "max": "1/2"
+        },
+        "locked pull": {
+          "eligible": 6583,
+          "failures": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "max": "1/2"
+        },
+        "locked second pivot": {
+          "eligible": 6582,
+          "failures": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "max": "1/2"
+        },
+        "open in": {
+          "eligible": 6582,
+          "failures": [
+            2,
+            2,
+            2,
+            1,
+            1,
+            1
+          ],
+          "max": "1"
+        },
+        "open out": {
+          "eligible": 6582,
+          "failures": [
+            2,
+            2,
+            2,
+            1,
+            1,
+            1
+          ],
+          "max": "1"
+        },
+        "ordered pair mean": {
+          "eligible": 6582,
+          "failures": [
+            919,
+            395,
+            260,
+            214,
+            83,
+            14
+          ],
+          "max": "1"
+        },
+        "ordered pair thresholds": {
+          "eligible": 6582,
+          "failures": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "max": "1/2"
+        },
+        "out-overlap mean": {
+          "eligible": 6582,
+          "failures": [
+            1431,
+            914,
+            706,
+            617,
+            401,
+            255
+          ],
+          "max": "4"
+        },
+        "out-overlap thresholds": {
+          "eligible": 6582,
+          "failures": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "max": "1/2"
+        },
+        "singleton": {
+          "eligible": 6583,
+          "failures": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "max": "1/2"
+        },
+        "two-step mean": {
+          "eligible": 6527,
+          "failures": [
+            138,
+            68,
+            47,
+            35,
+            16,
+            10
+          ],
+          "max": "1"
+        },
+        "two-step thresholds": {
+          "eligible": 6527,
+          "failures": [
+            3,
+            3,
+            3,
+            2,
+            2,
+            2
+          ],
+          "max": "1"
+        },
+        "vertex mean": {
+          "eligible": 6582,
+          "failures": [
+            1722,
+            1020,
+            844,
+            636,
+            362,
+            198
+          ],
+          "max": "1"
+        },
+        "vertex thresholds": {
+          "eligible": 6582,
+          "failures": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "max": "1/2"
+        }
+      },
+      "strong_maximum_gap": 3,
+      "strong_types": 75,
+      "thresholds": [
+        "1/2",
+        "3/5",
+        "13/20",
+        "2/3",
+        "3/4",
+        "1077/1250"
+      ],
+      "types": 6583
+    },
+    "spectral": {
+      "4,4": {
+        "gap": 8,
+        "join_sides": [
+          8,
+          8
+        ],
+        "locked_binary_assignments": 1024,
+        "locked_ratio": "17/29",
+        "score": 0,
+        "t1": 64,
+        "t3": 128
+      },
+      "5,8": {
+        "gap": 10,
+        "join_sides": [
+          10,
+          16
+        ],
+        "score": -9,
+        "t1": 252,
+        "t3": 320
+      },
+      "9,6": {
+        "gap": 12,
+        "join_sides": [
+          18,
+          12
+        ],
+        "score": -9,
+        "t1": 348,
+        "t3": 432
+      },
+      "five_clique_gap": 12
+    },
+    "substitution_and_local_moves": {
+      "augmented_pivot_scores": [
+        2,
+        0,
+        0,
+        0
+      ],
+      "cheapest_slot_forced_lower_bound": 17,
+      "end_insertion_ratios": {
+        "2": "17/20",
+        "4": "11281/11088",
+        "8": "266617499/237965728",
+        "16": "61471693448437932199/52084781583966331200"
+      },
+      "field_means": {
+        "16": [
+          "26",
+          "26",
+          "179/8",
+          "37",
+          "69"
+        ],
+        "24": [
+          "81/2",
+          "8312/195",
+          "2525/72",
+          "259/3",
+          "1693/12"
+        ],
+        "28": [
+          "42",
+          "838/19",
+          "3767/98",
+          "445/4",
+          "5003/28"
+        ],
+        "4": [
+          "2",
+          "2",
+          "3/2",
+          "1",
+          "1"
+        ]
+      },
+      "local_moves": 888,
+      "marked_odd_cycles": 792,
+      "rounded_score": 4,
+      "two_pivot_matrices_with_weights": 2048
+    }
+  },
+  "sampling": {
+    "cyclic_orders": {
+      "83": {
+        "dense": 28,
+        "distinct": 59
+      },
+      "89": {
+        "dense": 24,
+        "distinct": 55
+      },
+      "97": {
+        "dense": 26,
+        "distinct": 58
+      },
+      "101": {
+        "dense": 24,
+        "distinct": 55
+      },
+      "107": {
+        "dense": 23,
+        "distinct": 55
+      },
+      "113": {
+        "dense": 27,
+        "distinct": 59
+      },
+      "121": {
+        "dense": 28,
+        "distinct": 59
+      },
+      "127": {
+        "dense": 22,
+        "distinct": 54
+      },
+      "149": {
+        "dense": 28,
+        "distinct": 60
+      },
+      "163": {
+        "dense": 25,
+        "distinct": 57
+      },
+      "181": {
+        "dense": 29,
+        "distinct": 60
+      },
+      "191": {
+        "dense": 28,
+        "distinct": 60
+      },
+      "211": {
+        "dense": 27,
+        "distinct": 59
+      },
+      "223": {
+        "dense": 27,
+        "distinct": 59
+      },
+      "241": {
+        "dense": 27,
+        "distinct": 59
+      },
+      "257": {
+        "dense": 28,
+        "distinct": 60
+      }
+    },
+    "seed": 17,
+    "weighted_pivots": {
+      "samples": 160,
+      "sum_of_interface_sizes": 485031
+    }
+  }
+}

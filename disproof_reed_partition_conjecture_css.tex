@@ -1,0 +1,542 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[margin=28mm,top=25mm,bottom=26mm,headheight=14pt]{geometry}
+\usepackage{booktabs,array,graphicx,xcolor,tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage[font=small,labelfont=bf,labelsep=period]{caption}
+\usepackage{fancyhdr,flafter,float}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{pdftitle={Counterexamples to Reed's partition conjecture for 3-free digraphs},
+ pdfauthor={Qian Peng and Peiwei Wu},pdfsubject={Directed cuts and feedback arc sets},
+ pdfkeywords={oriented graph, feedback arc set, directed triangle, graph Laplacian}}
+\definecolor{ink}{HTML}{213942}
+\definecolor{sea}{HTML}{206C70}
+\definecolor{wash}{HTML}{E6F0EF}
+\definecolor{sand}{HTML}{F3EBDD}
+\definecolor{rulegray}{HTML}{A6B3B5}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\itshape Reed's partition conjecture}
+\fancyhead[R]{\small Q. Peng and P. Wu}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{1.1em}
+\raggedbottom
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\TT}{\mathrm{TT}}
+\newcommand{\ccut}{c_{\mathrm{cut}}}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\cost}{\operatorname{cost}}
+\newcommand{\cutratio}{\rho}
+\title{\bfseries Counterexamples to Reed's partition conjecture\\ for 3-free digraphs}
+\author{Qian Peng\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{\texttt{qianpeng@student.unimelb.edu.au}}.
+ORCID \href{https://orcid.org/0009-0009-2486-2485}{0009-0009-2486-2485}.}
+\qquad Peiwei Wu\thanks{ORCID \href{https://orcid.org/0009-0008-3096-1669}{0009-0008-3096-1669}.}}
+\date{December 10, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Bruce Reed asked whether every digraph on at least two vertices without digons or directed triangles has a proper cut with at most half as many arcs in one direction as missing pairs across the cut. We construct a strongly connected counterexample on 24 vertices. A quadratic cut estimate gives examples on \(8a\) vertices for every \(a\ge3\), with feedback number asymptotic to half the total number of missing pairs. A second counterexample, on 28 vertices, is the union of two transitive tournaments. The least universal cut coefficient lies between \(\sqrt{(3+\sqrt3)/18}\) and \(20000/23213\). The lower endpoint is optimal in our five-clique construction. We also prove the half-cut inequality for substitutions over undirected triangle-free templates and find an explicit bisection and the exact Laplacian gap for Eulerian complete joins. The feedback conjecture of Chudnovsky, Seymour and Sullivan remains open.
+\par\smallskip\noindent\emph{Keywords.} Oriented graph, feedback arc set, directed triangle, graph Laplacian.\par
+\noindent\emph{2020 Mathematics Subject Classification.} 05C20, 05C35, 05C50.
+\end{abstract}
+
+\section{The first cut in a feedback order}\label{sec:intro}
+Let \(D\) be a finite simple digraph. It is \emph{3-free} if it has no loops, digons or directed triangles. Write \(G\) for its underlying graph, \(\gamma(D)\) for the number of unordered nonadjacent pairs, and \(\beta(D)\) for the minimum size of a feedback arc set. Equivalently, \(\beta(D)\) is the minimum number of backward arcs in a linear order of \(V(D)\). Indeed, deleting the backward arcs leaves an acyclic graph, and a topological order after deleting a feedback set has at most that many backward arcs. Every clique in a 3-free digraph induces a transitive tournament.
+
+Suppose an order begins with \(T\) and ends with \(S\). The price of the split is \(e(S,T)\), the number of arcs from \(S\) to \(T\). Write \(u(S,T)\) for the number of unordered nonadjacent pairs across the split. Each missing pair becomes available at exactly one step of a recursive partition. A first cut with \(e(S,T)\le c\,u(S,T)\) in every induced subgraph of order at least two would therefore give \(\beta(D)\le c\gamma(D)\).
+
+Chudnovsky, Seymour and Sullivan proved the feedback bound with \(c=1\) and conjectured it with \(c=1/2\) \cite[1.1 and 1.2]{css}. For the first bound they find a pivot by counting induced directed paths of length two by their initial and middle vertices. Their proofs of the half-bound for unions of two cliques and for circular interval digraphs use different arguments \cite[3.1 and 5.1]{css}. Reed asked whether the half-bound could always be proved by the first-cut induction. The question appears as Conjecture~1.4 on the fourth PDF page of the authors' revision of April~18, 2011 (printed page~2). They record there that the partition question was undecided even in those two classes.
+
+Dunkum, Hamburger and P\'or improved the general feedback coefficient to \(0.88\) by partitioning around a vertex \cite{dhp}. Chen, Karson, Liu and Shen refined this method to obtain \(0.8616\) \cite[Theorem 2.5]{ckls}. Their partition has three pieces and can use missing pairs incident with the pivot. Reed's binary cut can use only pairs crossing its two parts. Our second example tests both accounting rules at the half bound.
+
+For a proper cut \(S,T=V(D)\setminus S\), put
+\[
+ Q(S)=2e(S,T)-u(S,T),\qquad P(S)=\min\{Q(S),Q(T)\}.
+\]
+If \(d(v)=d^+(v)-d^-(v)\), \(d(S)=\sum_{v\in S}d(v)\), and \(e_G(S,T)\) counts all crossing edges, then
+\begin{equation}
+ P(S)=2e_G(S,T)-|S||T|-|d(S)|.                    \label{eq:cut}
+\end{equation}
+Indeed \(d(S)=e(S,T)-e(T,S)\). Reed's conjecture asks for a proper \(S\) with \(P(S)\le0\).
+
+\begin{theorem}\label{th:five}
+For every \(a\ge3\) there is a strongly connected 3-free digraph on \(8a\) vertices with \(\min_S P(S)=1\), \(\beta=4a^2-2a\) and \(\gamma=8a^2+4a-3\).
+At \(a=3\) the graph has 195 arcs and its best cut ratio is \(36/71\).
+\end{theorem}
+
+\begin{theorem}\label{th:seven}
+There is a strongly connected 3-free digraph on 28 vertices covered by two transitive cliques with \(\min_S P(S)=1\) and best cut ratio \(42/83\). It has 285 arcs, \(\beta=38\) and \(\gamma=93\). Every partition \(L,\{z\},R\) with \(N^-(z)\subseteq L\), \(N^+(z)\subseteq R\) satisfies
+\(2e(R,L)>u(R,L)+|C(z)|\), where \(C(z)\) is the set of nonneighbors of \(z\).
+\end{theorem}
+
+For \(|V(D)|\ge2\) let \(\cutratio(D)\) be the minimum of
+\(\min\{e(S,T),e(T,S)\}/u(S,T)\) over proper cuts. We assign \(0/0=0\) and \(h/0=+\infty\) for \(h>0\). The supremum over 3-free \(D\) is denoted by \(\ccut\).
+\begin{theorem}\label{th:constant}
+The universal first-cut coefficient satisfies
+\[
+ \sqrt{\frac{3+\sqrt3}{18}}\ \le\ \ccut\ \le\ \frac{20000}{23213}.
+\]
+The lower endpoint is the exact supremum of \(\cutratio\) in the three-parameter construction of Section~\ref{sec:examples}.
+\end{theorem}
+
+We use \emph{substitution} in the following sense. Each template vertex \(i\) stands for a nonempty class \(V_i\), and an arc \(i\to j\) permits arcs from \(V_i\) to \(V_j\). A complete interface contains all such arcs. Write \(\gamma_{\rm ext}\) for all missing pairs with ends in different classes.
+\begin{theorem}\label{th:sub}
+If at least two classes are occupied and the oriented template has triangle-free underlying graph, some proper union \(S\) of classes has \(P(S)\le0\). The class sizes and internal arcs are arbitrary, and any interface arcs may be deleted. Moreover,
+\[
+ \beta(D)\le\sum_i\beta(D[V_i])+\tfrac12\gamma_{\rm ext}.
+\]
+\end{theorem}
+
+Let \(L_G\) denote the ordinary unnormalized Laplacian of \(G\), with eigenvalues in nondecreasing order. We call a digraph Eulerian when \(d(v)=0\) at every vertex, allowing several components.
+\begin{theorem}\label{th:join}
+Suppose \(D\) is Eulerian and 3-free and \(V(D)=X\sqcup Y\) is a complete join in \(G\). If \(p=|X|>0\) and \(q=|Y|>0\), both are even. There is a bisection with \(P(S)=-(p-q)^2/4\), and \(\lambda_2(L_G)=\min(p,q)\).
+\end{theorem}
+A disconnected complement always gives such a join. In Section~\ref{sec:euler} we also bound the gap by counts of induced triples. Sections~\ref{sec:local} and~\ref{sec:order} examine how much information about a feedback order survives restriction to a pivot, a neighborhood, or a bounded reordering.
+
+\section{Two counterexamples}\label{sec:examples}
+\subsection{Splitting the interface of a directed four-cycle}
+A directed four-cycle of equal transitive cliques has feedback number exactly half its number of missing pairs \cite[following 1.2]{css}. It also has a cheap first cut, obtained by taking two consecutive cliques. To destroy this cut we change the four sizes and add one smaller clique. It receives arcs from the first half of each opposite clique and sends arcs to the second half. This keeps all triangles transitive while making the available whole-clique cuts miss a mass balance by at least one vertex.
+
+For positive integers \(a,b,c\), place two disjoint transitive cliques \(X_A,X_B\), each of size \(2a\), on side \(X\). Let \(U_i,L_i\) be the first and last \(a\) vertices of \(X_i\), respectively. Side \(Y\) contains three disjoint transitive cliques \(Y_A,Y_B,Z\) of sizes \(b,b,c\). Fill all edges between \(X\) and \(Y\) by the rules
+\[
+ X_A\longrightarrow Y_A\longrightarrow X_B\longrightarrow Y_B\longrightarrow X_A,
+ \qquad U_i\longrightarrow Z\longrightarrow L_i\quad(i=A,B).
+\]
+Figure~\ref{fig:examples}a shows these interfaces at order 24. There are no edges between distinct cliques on the same side. Denote the resulting digraph by \(D(a,b,c)\). Every triangle lies in one clique or in a pair consisting of one clique from each side. Each such pair is transitive, including \(U_i,Z,L_i\) in this order. The four large classes form a directed cycle through which one can travel between any two of their vertices, and \(Z\) has both an entrance and an exit. Thus \(D(a,b,c)\) is strongly connected and 3-free.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[font=\small,>=Stealth,edge/.style={->,draw=sea,line width=.9pt},
+ box/.style={draw=ink,rounded corners=2pt,minimum width=14mm,minimum height=7mm}]
+ \begin{scope}
+ \node[font=\small\bfseries,anchor=west] at (-.9,2.35) {(a) Five cliques};
+ \node[box,fill=wash] (xa) at (0,1.45) {$X_A:6$};
+ \node[box,fill=sand] (ya) at (2.55,1.45) {$Y_A:5$};
+ \node[box,fill=wash] (xb) at (2.55,.2) {$X_B:6$};
+ \node[box,fill=sand] (yb) at (0,.2) {$Y_B:5$};
+ \draw[edge] (xa)--(ya);\draw[edge] (ya)--(xb);
+ \draw[edge] (xb)--(yb);\draw[edge] (yb)--(xa);
+ \node[box,fill=wash,minimum width=10mm] (u) at (-.12,-1.0) {$U_i$};
+ \node[box,fill=sand,minimum width=10mm] (z) at (1.28,-1.0) {$Z:2$};
+ \node[box,fill=wash,minimum width=10mm] (l) at (2.68,-1.0) {$L_i$};
+ \draw[edge] (u)--(z);\draw[edge] (z)--(l);
+ \end{scope}
+ \begin{scope}[xshift=6.4cm]
+ \node[font=\small\bfseries,anchor=west] at (-.85,2.35) {(b) Two-clique template};
+ \begin{scope}[x=.43cm,y=-.43cm,shift={(0,-3.8)}]
+ \foreach \i/\w in {0/2,1/4,2/5,3/6,4/5,5/4,6/2}{
+   \node[font=\scriptsize] at (-.6,\i+.5) {\i};
+   \node[font=\scriptsize] at (\i+.5,-.5) {\i};
+   \fill[sand] (\i,\i) rectangle ++(1,1);
+   \node[font=\scriptsize\bfseries] at (\i+.5,\i+.5) {\w};
+   \foreach \j in {0,...,6}{
+     \pgfmathtruncatemacro{\directed}{(\j==\i-1)||(\j>=\i+3)}
+     \ifnum\directed=1\relax\fill[sea] (\j+.5,\i+.5) circle[radius=1.7pt];\fi}}
+ \foreach \k in {0,...,7}{\draw[rulegray,thin] (0,\k)--(7,\k);\draw[rulegray,thin] (\k,0)--(\k,7);}
+ \end{scope}
+ \end{scope}
+\end{tikzpicture}
+\caption{At left, each arrow stands for a complete directed interface. The lower row gives the two interfaces with \(Z\) for each \(i=A,B\). At right, a dot in row \(i\), column \(j\) denotes \(i\to j\). Diagonal entries are class sizes. Two blank opposite entries indicate a missing interface.}\label{fig:examples}
+\end{figure}
+
+\begin{proof}[Proof of Theorem~\ref{th:five}]
+Set \(b=2a-1,c=2\), so that \(|X|=|Y|=4a\). Write \(x=|S\cap X|\), \(y=|S\cap Y|\). For each of the five cliques put \(s_C=|C\cap S|\), \(K_C=s_C(|C|-s_C)\), and sum these quantities to get \(K_X,K_Y\) on the two sides. In \eqref{eq:cut} the complete join contributes
+\(2[x(4a-y)+y(4a-x)]-(x+y)(8a-x-y)=(x-y)^2\).
+The cliques add \(2(K_X+K_Y)\) to this expression and at most \(K_X+K_Y\) to \(|d(S)|\).
+The external divergence is \(2\) on \(U_i\), \(-2\) on \(L_i\), and zero on \(Y\). For \(s_i=|X_i\cap S|\),
+\[
+ \big||U_i\cap S|-|L_i\cap S|\big|
+ \le\min(s_i,2a-s_i)\le s_i(2a-s_i)/a.
+\]
+Consequently
+\begin{equation}
+ P(S)\ge (x-y)^2+(1-2/a)K_X+K_Y.                  \label{eq:quadratic}
+\end{equation}
+A split \(X_i\) has \(K_{X_i}\ge2a-1\), and a split \(Y\)-clique has \(K_C\ge1\). If no clique splits, \(d(S)=0\). The possible \(X\)-masses are \(0,2a,4a\), and the possible \(Y\)-masses are \(0,2,2a-1,2a+1,4a-2,4a\). The only common masses give trivial cuts. Thus the right side of \eqref{eq:quadratic} is at least one on every proper cut. The cut \(X_A\cup Y_A\) attains one.
+
+For arbitrary \(a,b,c\) we have
+\begin{equation}
+ \beta(D(a,b,c))=2ab,\qquad \gamma(D(a,b,c))=4a^2+b^2+2bc.         \label{eq:feedback}
+\end{equation}
+Choose one vertex uniformly and independently from each of \(X_A,Y_A,X_B,Y_B\). In any order the resulting four-cycle has a backward arc. The expected number of backward arcs on that cycle is the number of backward arcs on its four interfaces divided by \(2ab\). Conversely the order
+\(U_B,Y_B,U_A,Z,L_A,Y_A,L_B\) pays only for \(L_B\to Y_B\) and \(Y_A\to U_B\), both of cost \(ab\). Counting the holes on each side proves the second identity. Substitution gives the stated formulas and \(\beta/\gamma\to1/2\). The exact cut ratio at order 24 follows below.
+\end{proof}
+
+\subsection{From seven class sizes to all vertex cuts}\label{sec:profiles}
+A finite certificate must also control cuts which split a large class. Two reductions serve different purposes. The first counts the actual minimizers. The second will allow us to optimize ratios with continuously varying weights.
+
+\begin{lemma}[Suffix optimality]\label{lem:suffix}
+Substitute transitively ordered cliques of sizes \(w_i\) in an oriented template with complete or empty interfaces. Among cuts with \(s_i\) selected vertices in class \(i\), selecting its last \(s_i\) vertices in every class uniquely minimizes the forward cost. The number of crossing holes is fixed by the profile.
+\end{lemma}
+\begin{proof}
+Put \(t_i=w_i-s_i\). The external forward cost and the crossing holes are respectively
+\begin{equation}
+ F(s)=\sum_{i\to j}s_i t_j,\qquad
+ H(s)=\sum_{\{i,j\}\ {\rm missing}}(s_it_j+s_jt_i).                \label{eq:profile}
+\end{equation}
+Within a class the forward cost counts selected vertices preceding unselected vertices. This is zero exactly for a suffix, including the empty and full suffixes. Internal pairs are all adjacent.
+\end{proof}
+
+To count unordered minimum cuts, orient each toward the direction realizing \(P\). Its profile must attain the global directed minimum, and the cut must be its unique suffix realization. Conversely every minimizing suffix gives a minimizing cut. Identifying complementary masks removes precisely the repeated bipartitions. The profile \(s\) represents \(\prod_i\binom{w_i}{s_i}\) labelled choices of the selected side.
+
+\begin{lemma}[Sampling]\label{lem:sampling}
+In the same substitution let \(q\ge0\). If \(F\ge qH\) on all whole-class cuts, every vertex cut satisfies \(e(S,T)\ge q u(S,T)\). Strict inequalities on the proper class cuts extend to proper vertex cuts when there are at least two nonempty classes.
+\end{lemma}
+\begin{proof}
+Choose one independent uniform representative from each class. Put class \(i\) in \(I\) if its representative lies in \(S\). An interface \(i\to j\) leaves \(I\) with probability \((s_i/w_i)(t_j/w_j)\), so its expected cost is \(s_it_j\). Summing over the two ways to separate a missing pair similarly recovers \(H(s)\). Thus the expected class-cut cost equals the external forward cost of the vertex cut, whose internal cost is nonnegative. If a class splits, its representative can fall opposite that of any other class with positive probability. If none splits, the class outcome is the given cut. In either case a proper outcome has positive probability, and both trivial outcomes have zero excess.
+\end{proof}
+
+For \(D(a,b,c)\) the seven uniform classes, in order, are
+\((L_A,L_B,Y_A,Y_B,Z,U_B,U_A)\). Their outgoing masks are
+\((4,8,34,65,3,26,21)\), with bit \(j\) representing destination \(j\), starting at zero.
+At \(a=3\) formula~\eqref{eq:profile} gives \((e(S,T),e(T,S),u)=(36,36,71)\) for \(S=X_A\cup Y_A\). Table~\ref{tab:profiles} certifies optimality. One can also work with the five unrefined cliques. At fixed five counts the external forward cost is the sum of the selected external outdegrees minus \(xy\), since there is one arc on each of the \(xy\) selected cross-side pairs. The external outdegrees decrease weakly along each clique and suffixes have no internal forward cost. This gives a second minimum check on \(5{,}290\) proper profiles.
+
+\subsection{The union of two transitive cliques}
+Give labels \(0,\ldots,6\) the weights \(w=(2,4,5,6,5,4,2)\). For \(i<j\), direct \(j\to i\) if \(j-i=1\), leave the interface empty if \(j-i=2\), and direct \(i\to j\) if \(j-i\ge3\). Fill each class transitively (Figure~\ref{fig:examples}b). Three increments from \(\{-1\}\cup\{3,4,\ldots\}\) cannot sum to zero. Thus the template and its substitution are 3-free. The arc \(0\to6\) and the chain descending to 0 make the graph strongly connected. The orders \(1,0,5,4\) and \(3,2,6\) each induce a transitive tournament, giving the required two-clique cover.
+
+\begin{table}[htbp]\centering\small
+\caption{Exact certificates from \eqref{eq:profile}. The six entries are the minima of \(2F-H\) on whole-class masks of cardinalities \(1,\ldots,6\), in that order. The last row counts unordered vertex cuts.}\label{tab:profiles}
+\begin{tabular}{@{}lrr@{}}
+\toprule & Five cliques & Two-clique cover\\ \midrule
+Vertices, arcs, missing pairs & \(24,195,81\)&\(28,285,93\)\\
+Whole-class minima & \(4,4,1,1,4,4\)&\(6,1,3,3,1,6\)\\
+Minimum directed ratio & \(36/71\)&\(42/83\)\\
+Nontrivial seven-class profiles & \(27{,}646\)&\(56{,}698\)\\
+Unordered proper bipartitions & \(8{,}388{,}607\)&\(134{,}217{,}727\)\\
+Bipartitions attaining \(P=1\) & 8&4\\ \bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proof}[Proof of Theorem~\ref{th:seven}]
+Here the missing interfaces are \(\{i,i+2\}\), \(0\le i\le4\).
+For completeness, Table~\ref{tab:profiles} can be reproduced by ranging independently over \(s_i=0,\ldots,w_i\), omitting the two trivial profiles. Compute \(F,H\) by \eqref{eq:profile}, compare \(2F-H\) and compare ratios by cross multiplication. Restrict to \(s_i\in\{0,w_i\}\) for the six whole-class minima. For the last row take the suffix masks with \(2F-H=1\) and identify complements as in Lemma~\ref{lem:suffix}. Already the 126 proper class masks prove the asserted strict inequality on every cut by Lemma~\ref{lem:sampling}. For \(I=\{3,4\}\) one has \(F=42,H=83\).
+
+The order \(0,3,2,1,6,5,4\) has 38 backward arcs. For a matching lower bound use this packing of directed cycles of labels.
+\[
+\begin{array}{c|ccccc}
+\text{cycle}&0321&1432&15432&2543&3654\\
+\text{load}&8&10&2&10&8 .
+\end{array}
+\]
+Each cycle closes from its final label to its first. The total load on \(i\to j\) is at most \(w_iw_j\), as is seen by summing the five indicated loads on that arc. In an arbitrary order choose one independent uniform representative per class. Every listed cycle has a backward arc on the representatives. Taking expectations charges a real backward arc of \(i\to j\) at most \(w_iw_j/(w_iw_j)=1\). This proves \(\beta=38\).
+
+Finally, fix \(z\) and put every subset \(B\subseteq C(z)\) in turn on its out-neighbor side. Then \(R=N^+(z)\cup B\) and \(L=N^-(z)\cup(C(z)\setminus B)\) exhaust the locked partitions. With \(f=e(R,L)\), \(b'=e(L,R)\), set \(h=|R||L|-f-b'+|C(z)|\).
+Grouping the assignments by the class of the pivot gives the following values.
+\[
+\begin{array}{c|rrrrrrr}
+\text{label of }z&0&1&2&3&4&5&6\\ \hline
+\text{assignments}&64&256&640&1536&640&256&64\\
+\min(2f-h)&1&1&1&3&1&1&1\\
+\min f/h&30/59&42/83&42/83&16/31&42/83&42/83&30/59
+\end{array}
+\]
+For an explicit evaluation, at internal rank \(k=0,\ldots,w_i-1\) the out-neighbors are the later vertices of class \(i\) and every class reached from \(i\). Sum \(|N^+(v)\cap L|\) over \(v\in R\) for \(f\), and interchange \(L,R\) for \(b'\). This tests all \(3{,}456\) assignments and completes the proof.
+\end{proof}
+
+Theorem~2.4 of Chen, Karson, Liu and Shen, with the parameter in their proof of Theorem~2.5 \cite{ckls}, gives
+\begin{equation}
+ (1+\mu)e(R,L)\le u(R,L)+|C(z)|,\qquad \mu=0.16065.              \label{eq:ckls}
+\end{equation}
+The term \(|C(z)|\) counts the missing pairs incident with the pivot. The example refutes the proposed coefficient \(1+\mu=2\). Their published coefficient will supply the upper bound in Theorem~\ref{th:constant}.
+
+\section{The universal first-cut coefficient}\label{sec:constant}
+\subsection{Optimizing the five-clique weights}
+The sizes controlling a class cut enter as products of two weights. Dividing by \(a^2\) leaves the ratios \(x=b/a\), \(y=c/a\). The four masks below suffice for an upper bound on the minimum over all 126 directed masks. The labels are those of Section~\ref{sec:profiles}.
+\[
+\begin{array}{c|cccc}
+I &\{0\}&\{4\}&\{0,4\}&\{1,2,5\}\\[2pt]
+F_I/H_I & x/2 & 1/x &\displaystyle A=\frac{x+y}{2xy+2}
+                    &\displaystyle B=\frac{2x+y}{x^2+xy+4}
+\end{array}
+\]
+Put \(r=\sqrt{(3+\sqrt3)/18}\), so \(54r^4-18r^2+1=0\) and \(1/2<r<0.513\). For \(x\le1\) the first mask suffices for \(\cutratio\le r\), and for \(x\ge1/r\) the second suffices. If \(1<x<1/r\), the simultaneous inequalities \(A>r\) and \(B>r\) require
+\[
+ \frac{r(x^2+4)-2x}{1-rx}<y<\frac{x-2r}{2rx-1}.
+\]
+Both denominators are positive. On multiplying out, the required inequality is
+\[
+ 0>2r^2x^3-4rx^2+(6r^2+1)x-2r
+   =2r^2(x-3r)^2(x-\eta),\qquad \eta=2/r-6r<1.
+\]
+Expanding the product uses the quartic for \(r\), and \(\eta<1\) follows, for instance, from \(r>0.51272\). This proves the upper bound within the family.
+
+The repeated root suggests \(x=3r\). At \(y=\sqrt3\,r\) both \(A\) and \(B\) equal \(r\). We give the rational certificate showing that all the other cuts cost at least as much. For a class mask let \(F,H\) be the polynomials obtained from \eqref{eq:profile} with weights \((1,1,x,x,y,1,1)\). Both have nonnegative coefficients. Comparing the coefficient lists in the monomial order \(1,x,y,x^2,xy,y^2\) gives
+\begin{center}\small
+\begin{tabular}{@{}lrll@{}}
+\toprule
+Type & Masks & \(F\) & \(H\)\\ \midrule
+\(A\)&4&\(x+y\)&\(2+2xy\)\\
+\(B\)&8&\(2x+y\)&\(4+x^2+xy\)\\
+No crossing hole&2&positive&0\\
+Other&112&\multicolumn{2}{l}{minimum outward ratio \(769000/1434173\)}\\
+\bottomrule
+\end{tabular}
+\end{center}
+For the last line evaluate \(F\) at \((1538,888)/1000\), evaluate \(H\) at \((1539,889)/1000\), and take the least quotient. These bounds are outward since
+\(1732050/10^6<\sqrt3<1732051/10^6\), as is checked by squaring. More explicitly, for each mask \(m=1,\ldots,126\), sum the weight products over bits \(i\in m,\ j\notin m\) with bit \(j\) in outgoing row \(i\) for \(F\), and over separated missing pairs for \(H\). This reproduces all four lines using integer arithmetic. For the active lines the equalities after division by \(r\) reduce to
+\(3+\sqrt3=2+6\sqrt3\,r^2\) and \(6+\sqrt3=4+(9+3\sqrt3)r^2\).
+The remaining finite ratios exceed \(0.5361>r\).
+
+Each positive-denominator ratio is continuous at these strictly positive weights, and a zero-hole mask has positive cost. Lemma~\ref{lem:sampling} transfers their minimum to the full substitution. Letting \(a\to\infty\) and rounding \(3ra,\sqrt3\,ra\) to obtain \(b,c\) proves the asserted supremum and the lower bound on \(\ccut\). In particular \((a,b,c)=(62,95,55)\) gives 493 vertices and \(\cutratio=7595/14813\). For comparison the two-clique template with weights \((366,715,951,1096,951,715,366)\) has \(5{,}160\) vertices and \(\cutratio=1443432/2819747>0.5119\). Both evaluations use the same 126 masks with integer weights.
+
+\subsection{Passing from a locked partition to a binary cut}
+A locked partition can spend all holes at its pivot, even though a binary cut places some of these holes inside a part. Enlarging the vertex classes makes this loss linear in the class size while the cost of a strict class-cut violation is quadratic.
+
+\begin{proof}[Completion of the proof of Theorem~\ref{th:constant}]
+Put \(c_0=(1+0.16065)^{-1}=20000/23213\).
+Suppose \(\cutratio(D)>c_0\). The minimum of \(e(S,T)-c_0u(S,T)\) over the finitely many directed proper cuts is some \(\delta>0\). Every vertex has an in-neighbor and an out-neighbor, since otherwise a singleton has cost zero in one direction. Replace each vertex by a transitive clique of size \(M\), keeping uniform interfaces. This preserves 3-freeness. Apply \eqref{eq:ckls} and merge \(z\) into \(L\). For the directed cut from \(R\) to \(L\cup\{z\}\), no arc goes from \(R\) to \(z\), and its excess over \(c_0\) times the crossing holes is at most \(c_0|C(z)|\le c_0M|V(D)|\).
+
+Every copy of an out-neighbor of the base vertex of \(z\) is in \(R\), and every copy of an in-neighbor is in \(L\). Thus every outcome of the representative sampling in Lemma~\ref{lem:sampling} gives a proper cut of the base graph. At uniform weight \(M\) each such outcome has excess at least \(M^2\delta\). Its expectation equals the external excess of the binary cut, and internal forward arcs can only raise the cost. Taking \(M>c_0|V(D)|/\delta\) gives a contradiction. Numerically the two endpoints are approximately \(0.5127296671\) and \(0.8615861802\), respectively.
+\end{proof}
+
+\section{Substitution over an undirected triangle-free graph}\label{sec:subst}
+For a union of whole classes the internal digraphs make no contribution. We may complete a permitted interface before finding a cut, since deleting a crossing arc decreases one directed cost and adds a missing pair in either direction. We use this observation on every induced collection of at least two classes. The first counterexample illustrates the role of the underlying template. Its seven uniform classes include \(U_i\to Z\to L_i\) and \(U_i\to L_i\).
+
+\subsection{Two independent pivots in a bipartite template}
+Complete the template to a bipartite tournament. Choose a bipartition with nonempty sides (an edgeless template also admits such a choice). Let \(a_i,b_j>0\) be the row and column masses, with totals \(a,b\). Write \(H_{ij}=1\) for a row-to-column arc and \(-1\) for the opposite orientation. Define
+\[
+ f_i=\sum_j b_j H_{ij},\quad g_j=\sum_i a_i H_{ij},\quad
+ U_j=\sum_i a_i f_i H_{ij},\quad V_i=\sum_j b_j g_j H_{ij}.
+\]
+A single pivot may select unsuitable masses on the two sides. Use a row \(I\) and a column \(J\) drawn independently with probabilities \(a_I/a\) and \(b_J/b\). Put in \(S\) all rows sending to \(J\) and all columns sending to \(I\). Exactly one of \(I,J\) belongs to \(S\), because their common entry has one sign. The row and column masses in \(S\), illustrated in Figure~\ref{fig:pivots}, are \(x=(a+g_J)/2,\ y=(b-f_I)/2\).
+
+Let \(C_S=2e_G(S,T)-|S||T|\). Direct expansion on the complete bipartite skeleton gives \(C_S=(x-y)(x-y-a+b)\).
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[font=\small]
+ \begin{scope}[x=.69cm,y=-.58cm]
+ \foreach \i/\v/\w in {0/1/3,1/2/1,2/3/2}{
+   \node[anchor=east] at (-.17,\i+.5){\(R_{\v}\)};
+   \node[font=\scriptsize,text=sea] at (-1.6,\i+.5){\w};}
+ \foreach \j/\v/\w in {0/1/1,1/2/1,2/3/2,3/4/1}{
+   \node at (\j+.5,-.43){\(C_{\v}\)};
+   \node[font=\scriptsize,text=sea] at (\j+.5,-1.12){\w};}
+ \node[anchor=east,font=\scriptsize,text=sea] at (-.5,-1.12){mass};
+ \fill[wash] (0,1) rectangle (4,2);
+ \fill[sand] (2,0) rectangle (3,3);
+ \foreach \k in {0,...,3}{\draw[rulegray,thin] (0,\k)--(4,\k);}
+ \foreach \k in {0,...,4}{\draw[rulegray,thin] (\k,0)--(\k,3);}
+ \foreach \i/\j/\s in {0/0/+,0/1/-,0/2/+,0/3/+,1/0/-,1/1/+,1/2/-,1/3/+,2/0/+,2/1/+,2/2/-,2/3/-}{
+   \node at (\j+.5,\i+.5){\(\s\)};}
+ \draw[sea,thick] (2,1) rectangle (3,2);
+ \end{scope}
+ \begin{scope}[xshift=4.0cm]
+ \node[anchor=west] at (0,.48){\(I=R_2,\quad J=C_3\)};
+ \node[anchor=west] at (0,-.1){\(S=\{R_1,C_1,C_3\}\)};
+ \node[anchor=west] at (0,-.68){\(e(T,S)=2\cdot1+3\cdot1=5\)};
+ \node[anchor=west] at (0,-1.26){\(u=3\cdot3+3\cdot2=15\)};
+ \end{scope}
+\end{tikzpicture}
+\caption{A weighted pivot cut. Read the plus signs down column \(J\) and the minus signs across row \(I\) to obtain \(S\). The only backward interfaces are \(R_3\to C_1\) and \(C_2\to R_1\). They give \(Q(T)=-5\).}\label{fig:pivots}
+\end{figure}
+
+A row has external divergence per vertex \(f_i\), a column has \(-g_j\), and internal divergences cancel on whole classes. Using the selectors \((1+H_{iJ})/2\) and \((1-H_{Ij})/2\) gives
+\(d(S)=(U_J+V_I)/2\), since \(\sum a_if_i=\sum b_jg_j\).
+As \(Q(T)=C_S-d(S)\), we obtain the identity
+\begin{equation}
+ 4Q(T)=(g_J+f_I)^2-(a-b)^2-2(U_J+V_I).                \label{eq:pivot}
+\end{equation}
+Write \(\mu=\E f_I/b=\E g_J/a\), \(u=\E f_I^2/b^2\), \(v=\E g_J^2/a^2\). Both \(u,v\) belong to \([\mu^2,1]\). Moreover \(\E U_J=(a/b)\E f_I^2\) and \(\E V_I=(b/a)\E g_J^2\). Independence in the cross term of \eqref{eq:pivot} gives
+\[
+ 4\E Q(T)= b(b-2a)u+a(a-2b)v+2ab\mu^2-(a-b)^2 .
+\]
+If \(a/2\le b\le2a\), replace \(u,v\) by their common lower bound to get at most \((a-b)^2(\mu^2-1)\). If \(a\ge2b\), use \(u\ge\mu^2,\ v\le1\), obtaining at most \(b^2(\mu^2-1)\). Interchanging the sides handles \(b\ge2a\). Some proper pivot cut therefore has \(Q(T)\le0\).
+
+\subsection{A shortest odd cycle}
+For a nonbipartite template, complete the existing interfaces and take a shortest odd cycle \(C\) in the underlying graph. Its length \(\ell\) is at least five and it has no chord, since a chord cuts off a shorter odd cycle. If an outside vertex had three or more neighbors on \(C\), the cyclic gaps between consecutive neighbors would all be at least two. One gap would be odd and at most \(\ell-4\), so its two spokes would close a shorter odd cycle. Thus every vertex, including those of \(C\), has at most two neighbors on \(C\).
+
+Write \(N\) for the total mass, \(w_i\) for a class mass and \(d_i^G\) for its weighted degree in the template. We have \(\sum_{i\in C}d_i^G\le2N\). If \(2d_i^G>N-w_i\) throughout \(C\), the sum would exceed \((\ell N-\sum_{i\in C}w_i)/2\ge2N\). For some \(i\in C\), then, the cut consisting of that single class has \(C_{V_i}=w_i(2d_i^G-N+w_i)\le0\). By \eqref{eq:cut} it satisfies Reed's inequality in either the completed or the original graph, choosing the cheaper direction.
+
+This proves the cut assertion of Theorem~\ref{th:sub}. Recur on the classes on each side and concatenate their orders in the cheaper direction. Every missing external pair is first separated at one step, and the terminal classes can be ordered optimally. The feedback inequality follows. Vertex deletions simply change the occupied classes and their sizes. If only one class survives, the feedback inequality is an equality and the internal digraph governs its own cuts.
+
+\paragraph{Where the hypothesis enters.}
+On \(\Z_7\) take steps \(1,2\). Each missing pair, of cyclic distance three, has directed two-edge paths in both directions (length sums \(3=1+2\), \(4=2+2\)). Hence every added arc creates a directed triangle. To prove primeness, take two vertices of a nontrivial module at smallest circular distance. If this is two or three, an intermediate vertex of a two-step path between them distinguishes the ends and must belong to the module, decreasing the distance. With consecutive vertices \(i,i+1\) in the module, \(i+3\) distinguishes them, and \(i+2\) distinguishes \(i,i+3\). Iteration gives the whole circle. Here a module means a set whose vertices have identical external adjacency and direction to each outside vertex. Any nontrivial template decomposition with an incomplete interface could be completed across that interface without creating a directed triangle when the underlying template is triangle-free. Saturation forces complete interfaces and hence modules. Singleton classes leave the underlying triangle on \(0,1,2\). Nevertheless \(\{0,1,2\}\) itself has \(P=0\).
+
+Even within a bipartite representation the expectation can turn positive if one adds arcs inside a side. Direct a tournament along the order \(C_1,R_2,C_2,R_1\). For the four row--column pivot pairs in lexicographic order the costs \(Q(T)\) are \(2,0,0,0\). Their mean is \(1/2\).
+
+\section{Eulerian orientations and the Laplacian}\label{sec:euler}
+For an Eulerian orientation, \eqref{eq:cut} reads
+\[
+ P(S)=\one_S^\top[2L_G-(nI-J)]\one_S,
+\]
+where \(J\) is the all-ones matrix. A cut with \(P(S)\le0\) gives \(\lambda_2(L_G)\le n/2\) by centering its indicator. The converse would require rounding a real vector to a two-level vector.
+
+\subsection{A complete join}
+\begin{proof}[Proof of Theorem~\ref{th:join}]
+For \(v\in X\) let \(h(v)\) be its divergence inside \(X\) and let \(k(v)=|N^+(v)\cap Y|\). Balance gives \(h(v)=q-2k(v)\). If \(u\to v\) in \(X\), completeness of the join and 3-freeness force \(N^+(v)\cap Y\subseteq N^+(u)\cap Y\). Thus \(h(u)\le h(v)\), and
+\[
+ 0\ge \sum_{u\to v\text{ in }X}\big(h(u)-h(v)\big)=\sum_{v\in X}h(v)^2.
+\]
+It follows that \(k(v)=q/2\) and that adjacent vertices in \(X\) have identical external out-neighborhoods. The same argument on \(Y\) gives external outdegree \(p/2\). In particular \(p,q\) are even and the orientation between any two internal connected components on opposite sides is uniform.
+
+Pick \(x_0\in X,y_0\in Y\) and take
+\(S=(N^+(y_0)\cap X)\cup(N^+(x_0)\cap Y)\).
+Its two pieces are unions of components, of sizes \(p/2,q/2\). It cuts no internal edge and exactly \(pq/2\) join edges. Equation~\eqref{eq:cut} gives \(P(S)=pq-(p+q)^2/4\).
+
+Both internal graphs are disconnected, since each has a proper union of components of half its order. On centered vectors supported in \(X\), the join Laplacian acts as \(L_{G[X]}+qI\), and on centered vectors supported in \(Y\) it acts as \(L_{G[Y]}+pI\). Each lower endpoint is achieved by a difference of component constants. The remaining centered direction is constant on both sides and has eigenvalue \(p+q\). This gives the claimed gap.
+\end{proof}
+
+\subsection{Counting triples}
+\begin{proposition}\label{prop:triples}
+Let \(D\) be Eulerian and 3-free with \(n\) vertices and \(m>0\) arcs. If \(t_i\) counts unordered triples inducing \(i\) underlying edges, then
+\[
+ \lambda_2(L_G)\le\frac n2+\frac{t_3-t_1}{2m}.
+\]
+\end{proposition}
+\begin{proof}
+Let \(A\) be the adjacency matrix, \(M=A-A^\top\), and \(p_2\) the number of induced directed two-edge paths. Expanding the squares, using \(M_{ij}=-M_{ji}\), gives
+\[
+ \sum_{i<j<k}(M_{ij}+M_{jk}+M_{ki})^2
+ = n\sum_{i<j}M_{ij}^2-\sum_i\Big(\sum_j M_{ij}\Big)^2=nm .
+\]
+One-edge triples, directed induced paths and transitive triangles contribute \(1,4,1\) respectively. In-forks, out-forks and empty triples contribute zero. Hence \(nm=t_1+4p_2+t_3\).
+
+Next sum the \(L_{\bar G}\)-energies of the rows of \(M\). Group terms \((M_{vi}-M_{vj})^2\) by the triple consisting of \(v\) and a missing pair \(ij\), omitting the zero terms for \(v\in\{i,j\}\). A one-edge triple contributes 2 and a directed induced path contributes 4. All other triples contribute zero. The total is \(2t_1+4p_2=nm+t_1-t_3\).
+
+The rows are centered by balance, and their squared norms sum to \(2m\). Some nonzero row therefore has complementary Rayleigh quotient at least \(n/2+(t_1-t_3)/(2m)\). On the centered space \(L_G+L_{\bar G}=nI\), proving the bound.
+\end{proof}
+
+A counterexample to the Eulerian spectral inequality must therefore have connected complement and \(t_3>t_1\). The second condition occurs in \(\vec C_4[\vec C_4]\), four directed four-cycles substituted in a directed four-cycle. This digraph has \((t_1,t_3)=(64,128)\). For example each triangle uses an internal edge and a vertex in one of the two adjacent cells. Direct binary pivot enumeration in Section~\ref{sec:local} gives a second restriction that this graph defeats.
+
+\paragraph{Two comparisons without balance.}
+Use the seven-label rule of Section~\ref{sec:examples} with singleton labels \(0,\ldots,n-1\), \(n\ge4\). The arc \(0\to n-1\) closes the descending chain, and the three-increment test proves 3-freeness. Vertex 0 has divergence \(n-4\), so balance fails for \(n\ge5\). The complement consists of the even and odd paths. A path on \(k\) vertices has maximum Laplacian eigenvalue \(2+2\cos(\pi/k)<4\) (diagonalize on the vectors with entries \(\cos((j+1/2)h\pi/k)\), \(0\le j,h<k\)). Thus \(\lambda_2(L_G)>n-4\). At \(n=7\) it equals \(5-\sqrt2>7/2\).
+
+The balanced \emph{sizes} in Theorem~\ref{th:five} give a different obstruction. For every real vector \(f\) on its \(n=8a\) vertices, expansion of the complete join gives
+\begin{equation}
+ f^\top[2L_G-(nI-J)]f
+ =\Big(\sum_{i\in X}f_i-\sum_{j\in Y}f_j\Big)^2
+   +2\sum_C\ \sum_{\{i,j\}\subset C}(f_i-f_j)^2.              \label{eq:kernel}
+\end{equation}
+Here the inner sum ranges over unordered pairs of distinct vertices, and \(C\) over the five cliques. The kernel consists of the fields constant on each clique with equal side sums. Its centered part has dimension three and contains the vector equal to \(1,-1,0\) on \(X_A,X_B,Y\), respectively. Hence \(\lambda_2=n/2\), in particular 12 at order 24, although all proper cuts have positive \(P\).
+
+\subsection{An exact cyclic census}
+For \(A\subseteq\Z_n\setminus\{0\}\), direct each \(i\) to \(i+s\) for \(s\in A\). The orientation is 3-free exactly when \(A\cap(-A)=\varnothing\) and \(0\notin A+A+A\), allowing repeated summands. It is Eulerian. A singleton works if \(4|A|\le n-1\). For denser sets take \(d\mid n,\ d\ge2\), a unit \(v\bmod d\), \(1\le k\le d/2\), and
+\[
+ S=\{i:(vi\bmod d)<k\},\qquad
+ F=e(S,T)=\frac nd\sum_{s\in A}\min\{k,\operatorname{dist}_{\Z_d}(vs,0)\}.
+\]
+Indeed a shifted cyclic interval of length \(k\) loses exactly the displayed number of points in the quotient, and each residue has \(n/d\) preimages. Consequently \(P(S)=4F-|S|(n-|S|)\). The formula depends only on the unsigned support.
+
+Over \(2\le n\le35\) there are \(932{,}570\) labelled legal step sets, including one empty set at each order. Of these, \(27{,}994\) are too dense for the singleton test and give \(10{,}516\) distinct unsigned supports counted separately at each order. Unit intervals with \(d=n\) resolve \(10{,}271\) supports, and proper quotients resolve all remaining 245. This proves both the cut and the spectral inequality for every member of this finite census.
+
+For reproducibility, branch once on the largest unsigned step being added, choosing one of its two signs. Maintain \(A,-A,-(A+A)\) as bit sets. A new \(s\) is legal precisely when it introduces no opposite, \(s\notin-(A+A)\), \(-2s\notin A\) and \(3s\ne0\bmod n\). No involution is eligible. Update the forbidden sums by adjoining \(-s-A\) and \(-2s\). Each legal set appears once in increasing unsigned order. For each dense support the verifier also recounts the winning cut on the full cyclic group by translating a vertex bit mask. Seeded tests on 16 larger orders from 83 to 257 are additional samples.
+
+\section{Thresholds, pivots and local cut moves}\label{sec:local}
+Which cuts can be recovered from a real function on the vertices? For unrestricted fields the first-cut problem has an exact continuous formulation. Restrictions on the field or on the allowed changes of a cut can already lose the minimum on a directed four-cycle substitution.
+
+\subsection{A continuous form of the cut minimum}
+For distinct \(i,j\) write \(G_{ij}\) and \(U_{ij}\) for the indicators of adjacency and nonadjacency. For a real vector \(f\) define
+\[
+ \Phi_c(f)=\sum_{i<j}(G_{ij}-2cU_{ij})|f_i-f_j|
+               -\left|\sum_i d(i)f_i\right|.
+\]
+Let \(S_t=\{i:f_i>t\}\). Integrate \(e(S_t,T_t),e(T_t,S_t),u(S_t,T_t)\) from \(\min f\) to \(\max f\), and call the results \(F,B,H\). Each pair is separated for a length \(|f_i-f_j|\), and \(\sum_i d(i)=0\). Hence \(\Phi_c(f)=F+B-|F-B|-2cH\). Choosing the cheaper integrated direction gives
+\[
+ \Phi_{1/2}(f)\ge \int_{\min f}^{\max f}P(S_t)\,dt,\qquad
+ \min_{\osc(f)=1}\Phi_{1/2}(f)=\min_{\varnothing\ne S\subsetneq V}P(S).
+\]
+Here \(\osc(f)=\max f-\min f\), and the reverse inequality in the second assertion follows by taking a minimizing indicator. In particular, every nonconstant field on the graphs of Theorem~\ref{th:five} has \(\Phi_{1/2}(f)\ge\osc(f)>0\).
+
+A quadratic relaxation behaves differently. Orient \(K_{4,4}\) in an Eulerian fashion, for instance by sending row \(i\) to columns \(i,i+1\bmod4\) and orienting the other edges toward the rows. Its signed quadratic energy is \((\sum_R f_i-\sum_C f_i)^2\). The centered vector
+\((3,-1,-1,-1\mid1,1,1,-3)\) has energy zero. Its positive set has one row and three columns, hence \(P=(1-3)^2=4\). This sign pattern is open in the centered nullspace and has positive measure for a nondegenerate Gaussian there. All rounded scores are nonnegative, so Gaussian sign rounding has strictly positive expected score despite the zero energy.
+
+\subsection{A cut trapped by vertex and neighborhood moves}
+Substitute in each vertex of a directed four-cycle the disjoint union of two directed cycles of lengths \(w,w+1\), where \(w\ge4\). The graph is 3-free and Eulerian, and all four outer classes have size \(2w+1\). If \(x,y\) are the selected masses in the even and odd classes, respectively, then
+\[
+ P(S)=(x-y)^2+2e_{\rm int}(S,T),
+\]
+where \(e_{\rm int}\) counts underlying cycle edges crossing inside classes. Select a whole \((w+1)\)-cycle in one even class and a whole \(w\)-cycle in an adjacent odd class. This cut has score one. A nonempty flip of fewer than \(w\) vertices splits an internal cycle and creates at least two crossing cycle edges. This includes every single-vertex and every pair move.
+
+An open in- or out-neighborhood contains one vertex on the pivot's cycle and a whole adjacent outer class. Closing the neighborhood adds the pivot. Toggling it splits the pivot cycle. Adding or removing such a neighborhood either splits the cycle, does nothing, or changes only the adjacent class by filling it or clearing it. In the last case at least \(w\) vertices change on a single side of the even--odd split, giving \(|x-y|\ge w-1\). None of these moves improves the cut. Two adjacent whole outer classes have score zero. At \(w=4\) there are exactly 888 distinct nonempty flips of these forms yielding proper cuts, including addition, removal and symmetric difference for each neighborhood.
+
+\subsection{What a pivot detects at order six}
+For the adjacency matrix \(A\) consider the fields \(f_{u,v}(j)=A_{vj}-A_{ju}\). We use a uniform vertex (\(u=v\)), a uniform arc \(u\to v\), or a uniform ordered pair (including repetitions). A field has positive set \(N^+(v)\setminus N^-(u)\) and negative set \(N^-(u)\setminus N^+(v)\). Its possible proper upper level sets are the positive set and the complement of the negative set. A \emph{threshold} test searches all the nominated proper cuts. A \emph{mean} test uses the exact coefficient \(\E\min(F,B)/\E H\), committing to one direction for both levels of each field. Constant fields contribute zero to both integrals. A graph on which an entire family has no proper threshold is excluded for that family. For two-step and common-out-neighbor fields use the rows of \(A^2\) and \(AA^\top\), integrating over successive levels with their actual spacings. Already on the directed four-cycle the vertex and arc means both require coefficient one.
+
+A binary cut \emph{locked at \(z\)} puts \(N^+(z)\) in \(S\) and \(N^-(z)\) in \(T\). For a fair locked mean, choose \(z\) uniformly and assign every free vertex, including \(z\), by independent fair coins conditioned on a proper cut at that pivot. Divide the expected cheaper cost by the expected holes. In \(\vec C_4[\vec C_4]\) each pivot fixes ten neighbors. Enumerating \(S=N^+(z)\cup B\) over subsets of the six free vertices gives minimum ratio \(17/29\). Cell rotations make all pivots equivalent, accounting for all \(16\cdot64=1{,}024\) assignments. Yet Theorem~\ref{th:join} gives a bisection of score zero.
+
+\begin{table}[htbp]\centering\small
+\caption{Order-six census. Entries in the last three columns count eligible isomorphism types whose critical coefficient strictly exceeds the indicated threshold.}\label{tab:six}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Family & Eligible & Maximum & \(1/2\)&\(13/20\)&\(3/4\)\\ \midrule
+All cuts & 6583 & \(1/2\)&0&0&0\\
+Singleton & 6583 & \(1/2\)&0&0&0\\
+Open out-neighborhood & 6582 & \(1\)&2&2&1\\
+Arc endpoints & 6582 & \(1\)&4&4&2\\
+Vertex thresholds & 6582 & \(1/2\)&0&0&0\\
+Arc thresholds & 6527 & \(1\)&3&3&3\\
+Vertex mean & 6582 & \(1\)&1722&844&362\\
+Arc mean & 6527 & \(1\)&312&81&33\\
+Ordered-pair mean & 6582 & \(1\)&919&260&83\\
+Two-step mean & 6527 & \(1\)&138&47&16\\
+Common-out-neighbor mean & 6582 & \(4\)&1431&706&401\\
+All locked cuts & 6583 & \(1/2\)&0&0&0\\
+Fair locked mean & 6583 & \(14/19\)&166&19&0\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+To generate Table~\ref{tab:six}, extend each smaller type by a vertex with out-set \(O\) and in-set disjoint from \(O\cup\bigcup_{v\in O}N^+(v)\). Exactly these extensions avoid digons and new triangles. Canonically label each extension by refining cells with their in- and outdegree signatures into all current cells, sorting signatures lexicographically. Take the least adjacency word over the remaining within-cell permutations. Refinement respects isomorphisms, and identical twins can be left in any order. The numbers of types at orders one through six are \(1,2,6,32,317,6583\). Evaluate every cut mask on each final type. Integer symmetric elimination on \(L_G+J-hI\), for \(h=2,3\), also shows that 82 types have \(\lambda_2>3\). The maximum gap is 3 among the 75 strongly connected types and 2 among the five Eulerian types.
+
+\section{Local optima of feedback orders}\label{sec:order}
+Write \(\TT_t\) for the transitive tournament on \(t\) vertices and \(\cost(\pi)\) for the number of backward arcs in an order \(\pi\). The distinction between this cost and its minimum \(\beta\) matters even on the extremal example of Chudnovsky, Seymour and Sullivan.
+
+\begin{proposition}\label{prop:order}
+On \(\vec C_4[\TT_t]\) an interval-reversal-stable order has cost \(2t^2-t\), although \(\beta=t^2=\gamma/2\). For every fixed \(K\ge2\) there are also 3-free graphs with an order stable under every interval reversal and every permutation of at most \(K\) consecutive blocks, for which \(\cost(\pi)/\gamma\to1\) and \(\beta/\gamma\to1/2\).
+\end{proposition}
+\begin{proof}
+Use classes \(A,B,C,D\) in cyclic order and list
+\(A_1,B_1,C_1,D_1,A_2,\ldots,D_t\), each class directed in increasing subscript. At distance \(d>0\) the forward-minus-backward sign is \(+1,+1,0,-1\) at residues \(0,1,2,3\bmod4\). Thus \(\cost(\pi)=\sum_{j=0}^{t-1}(4t-4j-3)=2t^2-t\) and \(\gamma=2t^2\). The class order costs \(t^2\), and the \(t^2\) cycles \(A_iB_jC_iD_jA_i\) are arc-disjoint, proving optimality. From any vertex the rightward prefix sums of the signs are nonnegative. The change under an interval reversal is their sum over the starting vertices in the interval and is nonnegative.
+
+The unmodified order is also stable under permutations of three consecutive blocks. Reduce their lengths modulo four. Deleting a full group of four from a block removes a nonnegative contribution to the change from every inverted pair and leaves all other residues fixed. For a direct check on residues \(a,b,c\in\{0,1,2,3\}\), let \(s(d)\) denote the preceding periodic sign. For each of the six permutations sum \(s(j-i)\) over positions in its inverted block pairs. The minimum over the \(4^3\) length triples is zero for each permutation. Four blocks can improve the order. The first five labels \(0,1,2,3,4\), cut as \(0\mid1\mid 2,3\mid4\), cost one more than \(2,3,0,4,1\). This explains the short-arc deletions in the general construction.
+
+For fixed \(K\), set \(B_0=36\binom K2+4\), \(L=KB_0\). Delete every originally backward arc of span at most \(L\). Each deletion weakly increases the cost change of any move from the displayed order. Consider the signed crossing sum between two originally ordered, disjoint intervals at any separation. A group of four consecutive positions in either interval has sum \(+1\) against each position in the other. After removing complete groups on both sides at most \(3\cdot3\) residual pairs remain. Hence the signed sum is at least \(-9\). If one interval has length at least \(B_0\) and the other is nonempty it is at least \(\lfloor B_0/4\rfloor-9\).
+
+The change in cost under a block permutation is the sum over inverted pairs of blocks. If an inversion touches a block of length at least \(B_0\), this sum is at least \(\lfloor B_0/4\rfloor-9\binom K2>0\). Otherwise no blocks move across a long block. Each permuted run of short blocks spans at most \(L\), where every remaining arc points forward. Interval reversals retain their stability as well.
+
+If \(h\) arcs were deleted, then \(h\le4tL\), \(\cost(\pi)=2t^2-t-h\), and \(\gamma=2t^2+h\). At most \(h\) members of the arc-disjoint packing were destroyed, and the class order still costs at most \(t^2\). Thus \(t^2-h\le\beta\le t^2\), proving both limits. In particular any actual deletion puts the optimum strictly below \(\gamma/2\).
+\end{proof}
+
+\subsection{Insertion on a random arrival order}
+On the unmodified four-cycle construction suppose each vertex is inserted at the cheaper end of the current order. Assign independent uniform arrival times. Conditional on arrival time \(x\), the two earlier-neighbor counts at a vertex are independent binomials with means \(xd^+,xd^-\). Its cost is their minimum. The difference between its expected cost and \(x\min(d^+,d^-)\) is \(O(\sqrt t)\) uniformly in \(x\), by bounding the two mean absolute deviations by their standard deviations. The two degrees at rank \(j\), \(0\le j<t\), are \(t+j,2t-1-j\) in some order. Thus integration over \(x\) and summation give
+\[
+ \E\cost=2\sum_{j=0}^{t-1}\bigl(t+\min(j,t-1-j)\bigr)+O(t^{3/2})
+        =\tfrac52t^2+O(t^{3/2})=(5/4+o(1))\gamma .
+\]
+For example the exact ratios at \(t=2,4\) are \(17/20\) and \(11281/11088\). To obtain them, condition on the uniform rank of the arriving vertex among itself and its neighbors. Given the number of earlier neighbors, the count of earlier out-neighbors is hypergeometric.
+
+Allowing insertion into a cheapest slot still gives expected cost strictly greater than \(\gamma/2\) on \(\vec C_4[\TT_4]\) for every tie-breaking rule. Consider the arrival prefix
+\[
+ A_1,\ A_2,\ B_1,\ B_2,\ C_1,\ D_2,\ C_2,\ C_3,\ C_4,\ D_1 .
+\]
+The first five appear in the displayed order at zero cost. The unique cheapest slot for \(D_2\) is in front of both \(A\)'s, at cost one. Each later \(C\) goes after the two \(B\)'s and after its earlier class members, at cost one. Putting it before \(D_2\) loses both \(B\) arcs, and a slot after \(D_2\) but before the last \(B\) loses a \(B\) arc in addition to the \(D_2\) arc. Violating its internal rank also costs extra. For \(D_1\), insertion after the four \(C\)'s costs three. A slot before \(D_2\) costs four. After \(D_2\), any slot ahead of the last \(C\) either precedes all four \(C\)'s or follows both \(A\)'s with at least one \(C\) still to follow. The latter also loses \(D_1\to D_2\). Thus the prefix forces \(D_2\) before \(D_1\). Every completion pays for this backward arc in addition to at least one on each of the 16 arc-disjoint four-cycles. Since the optimum is 16 and the prefix has probability \(6!/16!\), the expectation is at least \(16+6!/16!>16=\gamma/2\).
+
+\paragraph{Questions remaining.}
+The cut of classes \(\{3,4\}\) at order 28 costs 42, while the two sides admit orders \(4,3\) and \(2,1,0,6,5\). The ten missing pairs internal to those sides suffice to absorb the excess over \(83/2\). A proof of the general feedback conjecture \(\beta\le\gamma/2\) could similarly account for missing pairs beyond the first cut. The exact unrestricted value of \(\ccut\) is open. For Eulerian 3-free digraphs, the outstanding case of \(\lambda_2(L_G)\le n/2\) has connected complement and \(t_3>t_1\).
+
+\paragraph{Verification.}
+The quadratic estimate, the general feedback formulas, the upper bound from \eqref{eq:ckls}, and the substitution and Eulerian theorems have analytic proofs. The finite profile, mask, pivot and census tables are evaluated by the accompanying standard-library Python program \texttt{scripts/verify\_all.py}. Direct enumeration tests the suffix reduction on smaller substitutions. An optional Gray-code census visits every unordered proper cut at orders 24 and 28. Cycle packings certify both finite feedback optima, and rational outward bounds handle the inactive masks at the algebraic optimum. The ordering and spectral tests use integer arithmetic for exact comparisons. The seed affects only the additional weighted-pivot and large cyclic samples.
+
+\section*{Author contributions and use of AI}
+Qian Peng and Peiwei Wu conceived the research program, posed the problems, directed the proof strategy, and take responsibility for the content of the paper. AI assistants (Codex and Antigravity) contributed to proof exploration, verification scripting, and manuscript drafting.
+
+\begin{thebibliography}{9}
+\bibitem{ckls} K. Chen, S. Karson, D. Liu and J. Shen,
+On the Chudnovsky--Seymour--Sullivan conjecture on cycles in triangle-free digraphs,
+\emph{Electron. J. Linear Algebra} \textbf{28} (2015), 117--123.
+\href{https://doi.org/10.13001/1081-3810.1947}{doi:10.13001/1081-3810.1947}.
+\bibitem{css} M. Chudnovsky, P. Seymour and B. D. Sullivan,
+Cycles in dense digraphs, \emph{Combinatorica} \textbf{28} (2008), no.~1, 1--18.
+\href{https://doi.org/10.1007/s00493-008-2331-z}{doi:10.1007/s00493-008-2331-z}.
+\href{https://web.math.princeton.edu/~pds/papers/triangles/paper.pdf}{Authors' revised text, April 18, 2011}.
+\bibitem{dhp} M. Dunkum, P. Hamburger and A. P\'or,
+Destroying cycles in digraphs, \emph{Combinatorica} \textbf{31} (2011), no.~1, 55--66.
+\href{https://doi.org/10.1007/s00493-011-2589-4}{doi:10.1007/s00493-011-2589-4}.
+\end{thebibliography}
+\end{document}

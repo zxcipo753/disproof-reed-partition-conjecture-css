@@ -1,0 +1,99 @@
+{
+  "title": "Counterexamples to Reed's partition conjecture for 3-free digraphs",
+  "publisher": "Zenodo",
+  "resource_type": {
+    "id": "publication-preprint"
+  },
+  "publication_date": "2026-12-10",
+  "version": "1.0.0",
+  "default_preview": "disproof_reed_partition_conjecture_css.pdf",
+  "creators": [
+    {
+      "person_or_org": {
+        "type": "personal",
+        "name": "Peng, Qian",
+        "given_name": "Qian",
+        "family_name": "Peng",
+        "identifiers": [
+          {
+            "scheme": "orcid",
+            "identifier": "0009-0009-2486-2485"
+          }
+        ]
+      },
+      "affiliations": []
+    },
+    {
+      "person_or_org": {
+        "type": "personal",
+        "name": "Wu, Peiwei",
+        "given_name": "Peiwei",
+        "family_name": "Wu",
+        "identifiers": [
+          {
+            "scheme": "orcid",
+            "identifier": "0009-0008-3096-1669"
+          }
+        ]
+      },
+      "affiliations": []
+    }
+  ],
+  "contributors": [
+    {
+      "person_or_org": {
+        "type": "personal",
+        "name": "Peng, Qian",
+        "given_name": "Qian",
+        "family_name": "Peng",
+        "identifiers": [
+          {
+            "scheme": "orcid",
+            "identifier": "0009-0009-2486-2485"
+          }
+        ]
+      },
+      "affiliations": [],
+      "role": {
+        "id": "contactperson"
+      }
+    }
+  ],
+  "description": "In a strongly connected 3-free digraph on 24 vertices, every proper cut has more than half as many arcs in each direction as missing pairs across the cut. An infinite family on 8a vertices, for integers a >= 3, has feedback number 4a^2 - 2a and 8a^2 + 4a - 3 missing pairs. A 28-vertex example covered by two transitive tournaments also violates Reed's partition inequality, with minimum cut ratio 42/83. The universal first-cut coefficient lies between sqrt((3 + sqrt(3))/18) and 20000/23213. The lower endpoint is optimal for the five-clique construction. Substitution over an undirected triangle-free template admits a class-respecting half-cost cut. Every Eulerian 3-free complete join has an explicit bisection satisfying the half-cost inequality and Laplacian gap equal to the smaller join-side size.",
+  "subjects": [
+    {
+      "subject": "Oriented graphs"
+    },
+    {
+      "subject": "Feedback arc set"
+    },
+    {
+      "subject": "Directed triangles"
+    },
+    {
+      "subject": "Graph Laplacian"
+    },
+    {
+      "subject": "05C20"
+    },
+    {
+      "subject": "05C35"
+    },
+    {
+      "subject": "05C50"
+    }
+  ],
+  "languages": [
+    {
+      "id": "eng"
+    }
+  ],
+  "rights": [
+    {
+      "id": "cc-by-4.0"
+    }
+  ],
+  "files": {
+    "default_preview": "disproof_reed_partition_conjecture_css.pdf"
+  }
+}
