@@ -1,6 +1,6 @@
 # Counterexamples to Reed's partition conjecture for 3-free digraphs
 
-Qian Peng and Peiwei Wu · December 10, 2026 · Version 1.0.0
+Qian Peng and Peiwei Wu · December 10, 2026 · Version 1.1.0
 
 Correspondence to Qian Peng at qianpeng@student.unimelb.edu.au. [Qian Peng's ORCID](https://orcid.org/0009-0009-2486-2485) · [Peiwei Wu's ORCID](https://orcid.org/0009-0008-3096-1669)
 
@@ -26,6 +26,16 @@ python3 -B -W error scripts/verify_all.py --seed 17
 The program writes [verification_summary.json](verification_summary.json). Its `certificates` object contains the exhaustive counts, cut and feedback optima, exact spectral comparisons, and rational bounds. The `sampling` object contains the seed and results of the weighted pivot and larger cyclic experiments. The default seed is 17. To reproduce a second sample, substitute `--seed 913` in the command.
 
 At orders 24 and 28, the program checks every class-count profile, counts labelled bipartitions using binomial multiplicities, and identifies complementary minimum suffixes. It cross-checks the reduction against every actual cut on smaller substitutions. Add `--direct-cuts` for an independent Gray-code count of all 142,606,334 unordered proper bipartitions of the two main examples. It also generates the 6,583 order-six isomorphism types and all 932,570 cyclic step sets through order 35. Exact cut witnesses cover all 10,516 dense cyclic supports. The algebraic bound uses rational arithmetic, and the Laplacian tests use integer elimination.
+
+## Lean 4 formalization
+
+The directory [lean/](lean/) contains a pure-kernel Lean 4 formalization (`leanprover/lean4:v4.35.0`, Mathlib commit `56a005855ea17e0b0958f73ec801ae140b0a1679`, 12 modules, 4,508 lines) of all nine numbered results (Lemmas 2.1–2.2, Theorems 1.1–1.5, and Propositions 5.1 and 7.1) together with the feedback-arc-set equivalence `beta D = minFeedbackArcSet D`. All statements are locked by definitional `rfl` equality in [Audit.lean](lean/ReedPartition/Audit.lean) against the standalone Mathlib-only specification [SpecGate.lean](lean/ReedPartition/SpecGate.lean). The sharper upper bound `c_cut <= 20000/23213` in Theorem 1.3 takes the locked-pivot bound of Chen, Karson, Liu and Shen as an explicit hypothesis; the unconditional bound `c_cut <= 1`, the lower bound `sqrt((3+sqrt(3))/18) <= c_cut`, the five-clique supremum, and all other results are proved unconditionally with zero `sorry`, zero custom axioms, and zero `native_decide`.
+
+To reproduce the full build, `#print axioms` check, and multi-kernel export replay (`leanchecker`, `leanchecker-paranoid`, `leanchecker --fresh`, and `nanoda_bin`):
+
+```sh
+python3 lean/check_lean.py --fresh --json-out lean/audit_report.json
+```
 
 ## Build and verify the release
 

@@ -34,9 +34,8 @@
 \newcommand{\cost}{\operatorname{cost}}
 \newcommand{\cutratio}{\rho}
 \title{\bfseries Counterexamples to Reed's partition conjecture\\ for 3-free digraphs}
-\author{Qian Peng\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{\texttt{qianpeng@student.unimelb.edu.au}}.
-ORCID \href{https://orcid.org/0009-0009-2486-2485}{0009-0009-2486-2485}.}
-\qquad Peiwei Wu\thanks{ORCID \href{https://orcid.org/0009-0008-3096-1669}{0009-0008-3096-1669}.}}
+\author{Qian Peng\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{\texttt{qianpeng@student.unimelb.edu.au}}.}
+\and Peiwei Wu}
 \date{December 10, 2026}
 \begin{document}
 \maketitle
@@ -523,8 +522,12 @@ The cut of classes \(\{3,4\}\) at order 28 costs 42, while the two sides admit o
 \paragraph{Verification.}
 The quadratic estimate, the general feedback formulas, the upper bound from \eqref{eq:ckls}, and the substitution and Eulerian theorems have analytic proofs. The finite profile, mask, pivot and census tables are evaluated by the accompanying standard-library Python program \texttt{scripts/verify\_all.py}. Direct enumeration tests the suffix reduction on smaller substitutions. An optional Gray-code census visits every unordered proper cut at orders 24 and 28. Cycle packings certify both finite feedback optima, and rational outward bounds handle the inactive masks at the algebraic optimum. The ordering and spectral tests use integer arithmetic for exact comparisons. The seed affects only the additional weighted-pivot and large cyclic samples.
 
+\paragraph{Formal verification.}
+The companion Lean~4 development under \texttt{lean/} (Lean~4.35.0, Mathlib commit \texttt{56a005855ea1}, 12 modules, 4{,}508 lines) formalizes all nine numbered results---Lemmas~\ref{lem:suffix}--\ref{lem:sampling}, Theorems~\ref{th:five}--\ref{th:join}, and Propositions~\ref{prop:triples} and~\ref{prop:order}---together with the equivalence between linear-order backward arcs and minimum feedback arc sets. Every theorem is locked by definitional \texttt{rfl} equality in \texttt{ReedPartition/Audit.lean} against a standalone Mathlib-only specification (\texttt{ReedPartition/SpecGate.lean}). The sharper upper bound \(\ccut\le20000/23213\) in Theorem~\ref{th:constant} is proved as a conditional transfer taking the locked-pivot bound~\eqref{eq:ckls} of Chen, Karson, Liu and Shen as an explicit hypothesis, whereas the unconditional bound \(\ccut\le1\), the lower bound \(\sqrt{(3+\sqrt3)/18}\le\ccut\), the five-clique supremum, and all remaining results are proved unconditionally. The build succeeds with zero warnings, zero \texttt{sorry}, zero custom axioms, and zero \texttt{native\_decide} (\texttt{\#print axioms} strictly within \{\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}\}), and independent export replay via \texttt{lean/check\_lean.py} passes \texttt{leanchecker}, \texttt{leanchecker-paranoid}, \mbox{\texttt{leanchecker {-}{-}fresh}}, and \texttt{nanoda\_bin} (16{,}698 declarations, zero errors).
+
+\clearpage
 \section*{Author contributions and use of AI}
-Qian Peng and Peiwei Wu conceived the research program, posed the problems, directed the proof strategy, and take responsibility for the content of the paper. AI assistants (Codex and Antigravity) contributed to proof exploration, verification scripting, and manuscript drafting.
+Qian Peng and Peiwei Wu conceived the research program, posed the problems, directed the proof strategy, and take responsibility for the content of the paper. AI assistants (Codex and Antigravity) contributed to proof exploration, verification scripting, Lean~4 formalization, and manuscript drafting.
 
 \begin{thebibliography}{9}
 \bibitem{ckls} K. Chen, S. Karson, D. Liu and J. Shen,
