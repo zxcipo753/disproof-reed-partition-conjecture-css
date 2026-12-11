@@ -4,8 +4,8 @@
   "resource_type": {
     "id": "publication-preprint"
   },
-  "publication_date": "2026-12-10",
-  "version": "1.1.0",
+  "publication_date": "2026-12-11",
+  "version": "1.2.0",
   "default_preview": "disproof_reed_partition_conjecture_css.pdf",
   "creators": [
     {

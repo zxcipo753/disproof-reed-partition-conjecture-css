@@ -1,6 +1,6 @@
 # Counterexamples to Reed's partition conjecture for 3-free digraphs
 
-Qian Peng and Peiwei Wu · December 10, 2026 · Version 1.1.0
+Qian Peng and Peiwei Wu · December 11, 2026 · Version 1.2.0
 
 Correspondence to Qian Peng at qianpeng@student.unimelb.edu.au. [Qian Peng's ORCID](https://orcid.org/0009-0009-2486-2485) · [Peiwei Wu's ORCID](https://orcid.org/0009-0008-3096-1669)
 
@@ -29,7 +29,7 @@ At orders 24 and 28, the program checks every class-count profile, counts labell
 
 ## Lean 4 formalization
 
-The directory [lean/](lean/) contains a pure-kernel Lean 4 formalization (`leanprover/lean4:v4.35.0`, Mathlib commit `56a005855ea17e0b0958f73ec801ae140b0a1679`, 12 modules, 4,508 lines) of all nine numbered results (Lemmas 2.1–2.2, Theorems 1.1–1.5, and Propositions 5.1 and 7.1) together with the feedback-arc-set equivalence `beta D = minFeedbackArcSet D`. All statements are locked by definitional `rfl` equality in [Audit.lean](lean/ReedPartition/Audit.lean) against the standalone Mathlib-only specification [SpecGate.lean](lean/ReedPartition/SpecGate.lean). The sharper upper bound `c_cut <= 20000/23213` in Theorem 1.3 takes the locked-pivot bound of Chen, Karson, Liu and Shen as an explicit hypothesis; the unconditional bound `c_cut <= 1`, the lower bound `sqrt((3+sqrt(3))/18) <= c_cut`, the five-clique supremum, and all other results are proved unconditionally with zero `sorry`, zero custom axioms, and zero `native_decide`.
+The directory [lean/](lean/) contains a pure-kernel Lean 4 formalization (`leanprover/lean4:v4.35.0`, Mathlib commit `56a005855ea17e0b0958f73ec801ae140b0a1679`, 12 modules, 4,515 lines; 16,703 declarations checked with zero errors by `nanoda_bin`) of all nine numbered results (Lemmas 2.1–2.2, Theorems 1.1–1.5, and Propositions 5.1 and 7.1, including the two-sided asymptotic limit in Proposition 7.1) together with the feedback-arc-set equivalence `beta D = minFeedbackArcSet D`. All statements are locked by definitional `rfl` equality in [Audit.lean](lean/ReedPartition/Audit.lean) against the standalone Mathlib-only specification [SpecGate.lean](lean/ReedPartition/SpecGate.lean). The sharper upper bound `c_cut <= 20000/23213` in Theorem 1.3 takes the locked-pivot bound of Chen, Karson, Liu and Shen as an explicit hypothesis; the unconditional bound `c_cut <= 1`, the lower bound `sqrt((3+sqrt(3))/18) <= c_cut`, the five-clique supremum, and all other results are proved unconditionally with zero `sorry`, zero custom axioms, and zero `native_decide`.
 
 To reproduce the full build, `#print axioms` check, and multi-kernel export replay (`leanchecker`, `leanchecker-paranoid`, `leanchecker --fresh`, and `nanoda_bin`):
 
@@ -42,7 +42,7 @@ python3 lean/check_lean.py --fresh --json-out lean/audit_report.json
 The LaTeX file contains both TikZ figures and the bibliography. A reproducible Tectonic build uses
 
 ```sh
-SOURCE_DATE_EPOCH=1796860800 tectonic -X compile --keep-logs disproof_reed_partition_conjecture_css.tex
+SOURCE_DATE_EPOCH=1796947200 tectonic -X compile --keep-logs disproof_reed_partition_conjecture_css.tex
 ```
 
 From the release directory's parent, check the distributed files with `shasum -a 256 -c release/SHA256SUMS.txt`. An extracted archive also contains its own `SHA256SUMS.txt` for the enclosed files. The distributed verification summary uses seed 17.

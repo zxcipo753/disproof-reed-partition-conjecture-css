@@ -594,12 +594,12 @@ theorem proposition7_1 : Proposition7_1_LocalOrderStmt := by
   · intro t _
     refine ⟨Equiv.refl _,interval_stable _ (fun _ _ h => (sg_cycle h).ge),
       cost_cycle t,beta_cycle t,gamma_cycle t⟩
-  · intro K _ ε hε
+  · intro K _ ε hε N
     let L := K*threshold K
-    obtain ⟨t,ht⟩ := exists_nat_gt ((1+8*(L:ℝ))/ε)
-    have p : 0 < t := by
-      have : (0:ℝ) < (1+8*(L:ℝ))/ε := by positivity
-      exact_mod_cast this.trans ht
+    obtain ⟨t, htMax⟩ := exists_nat_gt (max ((1 + 8 * (L : ℝ)) / ε) (N : ℝ))
+    have ht : (1 + 8 * (L : ℝ)) / ε < t := (le_max_left _ _).trans_lt htMax
+    have hNt : N < t := by exact_mod_cast (le_max_right _ _).trans_lt htMax
+    have p : 0 < t := (Nat.zero_le N).trans_lt hNt
     let D := trimmed t L
     let h := deleted t L
     have gh : gamma D = 2*t^2+h := gamma_trimmed t L
@@ -614,7 +614,7 @@ theorem proposition7_1 : Proposition7_1_LocalOrderStmt := by
       rw [hσ, beta_cycle] at y
       exact ⟨x,y⟩
     have hp : 0 < gamma D := by rw [gh]; positivity
-    refine ⟨4*t,D,inferInstance,Equiv.refl _,trimmed_free _ _,hp,
+    refine ⟨4*t,D,inferInstance,Equiv.refl _,by omega,trimmed_free _ _,hp,
       interval_stable _ (fun _ _ hxy => sg_trim hxy L),block_stable t K,?_,?_⟩
     all_goals
       have tr : (0:ℝ) < t := by exact_mod_cast p
@@ -626,9 +626,16 @@ theorem proposition7_1 : Proposition7_1_LocalOrderStmt := by
     · have big : t ≤ 2*t^2 := by nlinarith
       have eq : backwardArcs D (Equiv.refl _) + h + t = 2*t^2 := by omega
       have ec : (backwardArcs D (Equiv.refl _) : ℝ) + h + t = 2*(t:ℝ)^2 := by exact_mod_cast eq
-      apply (lt_div_iff₀ gp).2
-      rw [hγ]
-      nlinarith only [size,hr,ec,εh,tr]
+      have upper : (backwardArcs D (Equiv.refl _) : ℝ) / (gamma D : ℝ) ≤ 1 := by
+        apply (div_le_iff₀ gp).2
+        rw [hγ]
+        linarith only [ec, tr, Nat.cast_nonneg (α := ℝ) h]
+      have lower : 1 - ε < (backwardArcs D (Equiv.refl _) : ℝ) / (gamma D : ℝ) := by
+        apply (lt_div_iff₀ gp).2
+        rw [hγ]
+        nlinarith only [size, hr, ec, εh, tr]
+      rw [abs_of_nonpos (sub_nonpos.mpr upper)]
+      linarith only [lower]
     · have lo : (t:ℝ)^2 ≤ (beta D : ℝ)+h := by exact_mod_cast bh.2
       have hi : (beta D : ℝ) ≤ (t:ℝ)^2 := by exact_mod_cast bh.1
       rw [abs_lt,lt_sub_iff_add_lt,sub_lt_iff_lt_add]

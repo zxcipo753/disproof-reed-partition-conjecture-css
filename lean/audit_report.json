@@ -1,6 +1,6 @@
 {
   "file_count": 12,
-  "total_lines": 4508,
+  "total_lines": 4515,
   "axioms": {
     "ReedPartition.Audit.verified_bundle": [
       "propext",
@@ -136,9 +136,9 @@
   "export": {
     "lean_githash": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
     "lean_version": "4.35.0",
-    "bytes": 95909083,
-    "lines": 1824788,
-    "sha256": "84eb826b18e38a177c15ae18e0bd703bf3745e1c7da57a51b87d8d1be72770e5",
+    "bytes": 96045007,
+    "lines": 1827483,
+    "sha256": "ac068c5fb30f7cf377fd606312c48e3ec3533d96fa9c17487bf3bc579caff001",
     "axioms": [
       "Classical.choice",
       "Quot.sound",
@@ -174,17 +174,17 @@
     ],
     "decl_counts": {
       "inductive": 499,
-      "def": 4265,
+      "def": 4267,
       "quot": 4,
-      "thm": 10834,
+      "thm": 10837,
       "axiom": 3,
       "opaque": 13
     },
-    "total_exported_decls": 15618
+    "total_exported_decls": 15623
   },
   "leanchecker_from_export": "Lean default kernel accepts the solution",
   "leanchecker_paranoid_from_export": "Lean default kernel accepts the solution",
   "leanchecker_fresh": "exit 0",
-  "nanoda_bin": "Checked 16698 declarations with no errors",
-  "elapsed_seconds": 818.58
+  "nanoda_bin": "Checked 16703 declarations with no errors",
+  "elapsed_seconds": 987.75
 }

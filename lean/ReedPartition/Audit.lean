@@ -95,12 +95,12 @@ theorem proposition7_1_rfl :
       ((∀ t : ℕ, 0 < t → ∃ π : Equiv.Perm (Fin (4 * t)),
          IntervalReversalStable (cycleFour t) π ∧ backwardArcs (cycleFour t) π = 2*t^2-t ∧
          beta (cycleFour t) = t^2 ∧ gamma (cycleFour t) = 2*t^2) ∧
-       ∀ K : ℕ, 2 ≤ K → ∀ ε : ℝ, 0 < ε →
+       ∀ K : ℕ, 2 ≤ K → ∀ ε : ℝ, 0 < ε → ∀ N : ℕ,
          ∃ (n : ℕ) (D : Digraph (Fin n)) (d : DecidableRel D.adj) (π : Equiv.Perm (Fin n)),
            let _ : DecidableRel D.adj := d
-           IsThreeFree D ∧ 0 < gamma D ∧ IntervalReversalStable D π ∧
+           N ≤ n ∧ IsThreeFree D ∧ 0 < gamma D ∧ IntervalReversalStable D π ∧
              BlockPermutationStable D π K ∧
-             1 - ε < (backwardArcs D π : ℝ) / (gamma D : ℝ) ∧
+             |(backwardArcs D π : ℝ) / (gamma D : ℝ) - 1| < ε ∧
              |(beta D : ℝ) / (gamma D : ℝ) - 1/2| < ε) :=
   rfl
 
